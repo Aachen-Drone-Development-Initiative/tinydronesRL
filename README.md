@@ -32,3 +32,4 @@ Stable hovering drone using RL.
 ### Interesting Papers
 
 - [AI-IO: An Aerodynamics-Inspired Real-Time Inertial Odometry for Quadrotors](https://csfalpha.github.io/AI-IO.github.io/)
+- [Mathematical Modelling and Parameter Identification of Quadrotor (a survey)](https://www.sciencedirect.com/science/article/pii/S1877705814031981)
