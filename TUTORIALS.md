@@ -40,7 +40,7 @@ Load CUDA modules:
 Building and training the drone example:
 
     cd PufferLib
-    ./setup drone
+    ./build.sh drone
     ./puffer train
     
 ## Local evaluation
