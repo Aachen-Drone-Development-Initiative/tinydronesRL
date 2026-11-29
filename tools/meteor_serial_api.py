@@ -68,6 +68,16 @@ def connect(port, *, baudrate=115200, timeout=0.5):
     _port = serial.Serial(port, baudrate, timeout=timeout, write_timeout=timeout, exclusive=True)
 
 
+def reset_input_buffer():
+    """Discard unread bytes on the shared connection."""
+    _port.reset_input_buffer()
+
+
+def disconnect():
+    """Close the serial connection."""
+    _port.close()
+
+
 def throttle_to_msp(throttle):
     """Convert normalized throttle in [0, 1] to an integer MSP motor value."""
     if not 0 <= throttle <= 1:
@@ -99,7 +109,7 @@ def set_motors(motors, throttle):
 
 def stop_motors():
     """Send zero throttle to all four motors."""
-    _port.reset_input_buffer()
+    reset_input_buffer()
     msp_request(_MSP_WRITE_MOTOR_OUTPUTS, struct.pack("<4H", *_ZERO_THROTTLE_OUTPUTS))
 
 
@@ -152,4 +162,4 @@ def close():
     try:
         stop_motors()
     finally:
-        _port.close()
+        disconnect()

@@ -1,0 +1,2 @@
+pyserial==3.5
+raylib==6.2.0.0
