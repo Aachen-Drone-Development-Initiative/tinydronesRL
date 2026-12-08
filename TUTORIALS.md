@@ -1,7 +1,23 @@
 
-## Installing Pufferlib on the RWTH Cluster (CLAIX)
+## Installing Pufferlib on the RWTH Cluster (CLAIX-25)
 
-To start, ssh into `login23-g-1.hpc.itc.rwth-aachen.de` which is the only login node with GPUs.
+To start, ssh into `login25-g-1.hpc.itc.rwth-aachen.de` which is the only login node with GPUs on claix-25.
+For example something like this, where `ab123456` is the user name
+
+    ssh ab123456@login25-g-1.hpc.itc.rwth-aachen.de
+    
+You will want to create an alias for this address such that you can just do `ssh my_alias`.
+You will also want to create an ssh key for you'r rwth hpc account, so that you wont't have to use 2FA for every login.
+Ask your favorite LLM how to do both of these.
+
+#### Loading the modules
+
+Before installing anthing we should load the modules, such that everything depends on the same modules.
+
+Load CUDA module:
+
+    module purge
+    module load GCCcore/14.3.0 NCCL/2.27.7-CUDA-13.1.0
 
 #### Installing ccache (dependency of pufferlib).
 
@@ -24,18 +40,13 @@ Then source the `~/.zshrc` file to reload it manually:
     `source ~/.zshrc`
     
 #### Getting Pufferlib
+
+You have to get my fork, because default pufferlib doesn't work with the `libgomp` on the cluster.
     
     cd
-    git clone https://github.com/PufferAI/PufferLib.git
+    git clone https://github.com/yuzeni/PufferLib.git --depth=1
     
 ## Training with Pufferlib on the cluster
-
-Load CUDA modules:
-
-    module purge
-    module load GCCcore/12.3.0
-    module load CUDA/12.3.0
-    module load NCCL/2.20.5-CUDA-12.3.0
     
 Building and training the drone example:
 
